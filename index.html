@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFF8F3">
+  <title>Kawtar Anjar | A Date to Remember</title>
+  <style>
+    /* Theme variables */
+    :root {
+      --bg: #fff8f3;
+      --bg-soft: rgba(255, 255, 255, 0.58);
+      --surface: rgba(255, 255, 255, 0.68);
+      --surface-strong: rgba(255, 255, 255, 0.82);
+      --text: #4d3040;
+      --muted: #7d5b69;
+      --accent: #ff5c9f;
+      --accent-2: #ff8fbc;
+      --accent-3: #ffd3e4;
+      --accent-4: #ffc0d5;
+      --line: rgba(255, 255, 255, 0.45);
+      --line-strong: rgba(255, 109, 164, 0.25);
+      --shadow: 0 30px 80px rgba(219, 125, 162, 0.18);
+      --shadow-soft: 0 16px 40px rgba(219, 125, 162, 0.14);
+      --button-text: #ffffff;
+      --success: #ff4a92;
+      --good: #ff76a8;
+      --toast: rgba(76, 40, 57, 0.88);
+      --input-bg: rgba(255, 255, 255, 0.7);
+      --focus: 0 0 0 4px rgba(255, 111, 168, 0.22);
+      --hero-title: clamp(2.5rem, 6vw, 5.8rem);
+      --section-title: clamp(2rem, 4vw, 3.6rem);
+      --panel-radius: 34px;
+      --card-radius: 26px;
+      --transition: 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    body.dark {
+      --bg: #1f1722;
+      --bg-soft: rgba(44, 30, 40, 0.62);
+      --surface: rgba(37, 26, 34, 0.72);
+      --surface-strong: rgba(55, 37, 48, 0.82);
+      --text: #fff4f7;
+      --muted: #d9b9c4;
+      --accent: #ff78af;
+      --accent-2: #ff97c0;
+      --accent-3: #70465c;
+      --accent-4: #5a3045;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 163, 196, 0.24);
+      --shadow: 0 32px 80px rgba(0, 0, 0, 0.36);
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.28);
+      --toast: rgba(255, 241, 246, 0.9);
+      --input-bg: rgba(60, 40, 52, 0.72);
+      --button-text: #fff7fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 220, 231, 0.85), transparent 32%),
+        radial-gradient(circle at top right, rgba(255, 203, 225, 0.7), transparent 28%),
+        linear-gradient(160deg, var(--bg) 0%, #fffdfb 48%, #ffe9f1 100%);
+      transition: background var(--transition), color var(--transition);
+      position: relative;
+    }
+
+    body.dark {
+      background:
+        radial-gradient(circle at top left, rgba(255, 127, 175, 0.14), transparent 32%),
+        radial-gradient(circle at top right, rgba(255, 175, 204, 0.12), transparent 28%),
+        linear-gradient(160deg, #1b141d 0%, #221922 48%, #301f2c 100%);
+    }
+
+    button,
+    input,
+    label {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .bg-orb,
+    .bg-ribbon {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(16px);
+      opacity: 0.8;
+    }
+
+    .bg-orb {
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(255, 170, 204, 0.52), rgba(255, 170, 204, 0));
+      animation: drift 14s ease-in-out infinite;
+    }
+
+    .orb-one {
+      width: 260px;
+      height: 260px;
+      top: 9vh;
+      left: -70px;
+    }
+
+    .orb-two {
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: 32vh;
+      animation-delay: -4s;
+    }
+
+    .orb-three {
+      width: 220px;
+      height: 220px;
+      left: 18vw;
+      bottom: -60px;
+      animation-delay: -8s;
+    }
+
+    .bg-ribbon {
+      width: min(72vw, 880px);
+      height: 160px;
+      left: 50%;
+      bottom: 10vh;
+      transform: translateX(-50%) rotate(-5deg);
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 191, 219, 0), rgba(255, 191, 219, 0.32), rgba(255, 224, 234, 0));
+      animation: ribbonWave 18s linear infinite;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      gap: 16px;
+    }
+
+    .topbar {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, var(--bg-soft), rgba(255, 255, 255, 0.18));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: var(--panel-radius);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-button,
+    .primary-button,
+    .secondary-button,
+    .ghost-button {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease, border-color 220ms ease, color 220ms ease;
+    }
+
+    .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      font-weight: 600;
+    }
+
+    .icon-button:hover,
+    .primary-button:hover,
+    .secondary-button:hover,
+    .ghost-button:hover,
+    .select-card:hover,
+    .date-card:hover,
+    .summary-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px rgba(214, 111, 156, 0.18);
+    }
+
+    .icon-button:focus-visible,
+    .primary-button:focus-visible,
+    .secondary-button:focus-visible,
+    .ghost-button:focus-visible,
+    .select-card:focus-visible,
+    .date-input:focus-visible {
+      outline: none;
+      box-shadow: var(--focus), var(--shadow-soft);
+    }
+
+    .primary-button,
+    .secondary-button,
+    .ghost-button {
+      min-height: 58px;
+      padding: 0 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .primary-button {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--button-text);
+      box-shadow: 0 18px 34px rgba(255, 92, 159, 0.28);
+    }
+
+    .secondary-button {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.65));
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    body.dark .secondary-button {
+      background: linear-gradient(135deg, rgba(74, 49, 62, 0.92), rgba(47, 31, 41, 0.8));
+    }
+
+    .ghost-button {
+      background: transparent;
+      color: var(--text);
+      border: 1px dashed var(--line-strong);
+    }
+
+    .screen-stack {
+      position: relative;
+      flex: 1;
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      min-height: calc(100vh - 142px);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(42px) scale(0.985);
+      transition: opacity var(--transition), transform var(--transition);
+      overflow-y: auto;
+      padding: 18px 0 30px;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      z-index: 2;
+    }
+
+    .screen-inner {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .panel {
+      width: min(100%, 980px);
+      padding: clamp(24px, 4vw, 48px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before,
+    .panel::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .panel::before {
+      width: 220px;
+      height: 220px;
+      top: -80px;
+      right: -60px;
+      background: radial-gradient(circle, rgba(255, 207, 227, 0.72), rgba(255, 207, 227, 0));
+    }
+
+    .panel::after {
+      width: 180px;
+      height: 180px;
+      bottom: -70px;
+      left: -50px;
+      background: radial-gradient(circle, rgba(255, 231, 240, 0.62), rgba(255, 231, 240, 0));
+    }
+
+    .panel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-layout {
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-text,
+    .supporting-text,
+    .section-copy,
+    .quote,
+    .no-message,
+    .loading-message,
+    .letter-line,
+    .celebrate-quote {
+      color: var(--muted);
+    }
+
+    .intro-text,
+    .supporting-text,
+    .section-copy {
+      margin: 0;
+      font-size: clamp(1rem, 1.9vw, 1.16rem);
+      max-width: 720px;
+      line-height: 1.7;
+    }
+
+    .hero-title,
+    .section-title,
+    .final-title {
+      margin: 0;
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .hero-title {
+      font-size: var(--hero-title);
+      max-width: 820px;
+    }
+
+    .section-title {
+      font-size: var(--section-title);
+      text-align: center;
+    }
+
+    .quote,
+    .celebrate-quote {
+      margin: 0;
+      max-width: 560px;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .cupid {
+      width: min(220px, 62vw);
+      aspect-ratio: 1;
+      position: relative;
+      margin: 6px auto 0;
+      animation: cupidFloat 5s ease-in-out infinite;
+    }
+
+    .cupid-core {
+      position: absolute;
+      inset: 24%;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 209, 227, 0.78));
+      display: grid;
+      place-items: center;
+      font-size: clamp(2rem, 8vw, 3.8rem);
+      color: var(--accent);
+      box-shadow: 0 20px 50px rgba(255, 111, 168, 0.24);
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+
+    .wing {
+      position: absolute;
+      top: 36%;
+      width: 34%;
+      height: 22%;
+      background:
+        radial-gradient(circle at 40% 45%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.56)),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 220, 234, 0.36));
+      border-radius: 90% 20% 80% 20%;
+      box-shadow: 0 12px 24px rgba(255, 181, 212, 0.24);
+    }
+
+    .wing-left {
+      left: 0;
+      transform: rotate(-18deg);
+      animation: flapLeft 1.5s ease-in-out infinite;
+    }
+
+    .wing-right {
+      right: 0;
+      transform: rotate(18deg) scaleX(-1);
+      animation: flapRight 1.5s ease-in-out infinite;
+    }
+
+    .cupid-arrow {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transform-origin: center left;
+      transform: translate(-50%, -50%) rotate(-28deg);
+      animation: orbitArrow 4.8s linear infinite;
+    }
+
+    .cupid-arrow::before,
+    .cupid-arrow::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-top: 3px solid var(--accent);
+      border-right: 3px solid var(--accent);
+      transform: translateY(-50%) rotate(45deg);
+      border-radius: 3px;
+    }
+
+    .cupid-arrow::after {
+      left: -4px;
+      right: auto;
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-left: 3px solid var(--accent);
+      border-bottom: 3px solid var(--accent);
+      transform: translateY(-50%) rotate(45deg);
+      border-radius: 0;
+    }
+
+    .choice-panel {
+      width: min(100%, 760px);
+      padding: clamp(18px, 3vw, 28px);
+      margin-top: 8px;
+    }
+
+    .choice-arena {
+      position: relative;
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      padding: 20px 0 16px;
+    }
+
+    .yes-anchor {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .yes-button {
+      min-width: 170px;
+    }
+
+    .no-button {
+      position: absolute;
+      top: 12px;
+      left: 58%;
+      min-width: 130px;
+      touch-action: manipulation;
+      will-change: transform, left, top;
+      transition: left 240ms ease, top 240ms ease, transform 240ms ease, opacity 240ms ease;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 246, 250, 0.64));
+    }
+
+    body.dark .no-button {
+      background: linear-gradient(135deg, rgba(70, 46, 59, 0.9), rgba(49, 33, 42, 0.84));
+    }
+
+    .no-button.is-bouncing {
+      animation: buttonBounce 340ms ease;
+    }
+
+    .no-message {
+      min-height: 28px;
+      margin: 8px 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .mini-celebration {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      color: var(--accent);
+      font-size: 1.8rem;
+      animation: floatWave 3.8s ease-in-out infinite;
+    }
+
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .times-grid {
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+
+    .select-group {
+      width: 100%;
+      display: grid;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .date-card {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      padding: 22px 22px 20px;
+      border-radius: var(--card-radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .date-input {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      padding: 0 16px;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .input-shell {
+      display: grid;
+      gap: 14px;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .group-label {
+      margin: 2px 0 0;
+      text-align: left;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .select-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 144px;
+      padding: 20px 18px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(180deg, var(--surface), rgba(255, 255, 255, 0.24));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+
+    body.dark .select-card {
+      background: linear-gradient(180deg, rgba(53, 36, 46, 0.9), rgba(38, 27, 35, 0.76));
+    }
+
+    .select-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -45% auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-copy {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    input[type="radio"]:checked + .select-card,
+    input[type="checkbox"]:checked + .select-card {
+      border-color: rgba(255, 92, 159, 0.4);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 214, 230, 0.78));
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(255, 92, 159, 0.22);
+    }
+
+    body.dark input[type="radio"]:checked + .select-card,
+    body.dark input[type="checkbox"]:checked + .select-card {
+      background: linear-gradient(180deg, rgba(98, 57, 77, 0.92), rgba(73, 43, 57, 0.88));
+    }
+
+    input[type="radio"]:checked + .select-card .card-copy,
+    input[type="checkbox"]:checked + .select-card .card-copy {
+      color: var(--text);
+    }
+
+    .screen-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .screen-actions .primary-button {
+      min-width: 180px;
+    }
+
+    .loading-panel {
+      width: min(100%, 760px);
+      text-align: center;
+      display: grid;
+      gap: 18px;
+      place-items: center;
+    }
+
+    .spinner-wrap {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      display: grid;
+      place-items: center;
+    }
+
+    .spinner-ring,
+    .spinner-ring::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .spinner-ring {
+      border: 4px solid rgba(255, 111, 168, 0.14);
+      border-top-color: var(--accent);
+      animation: spin 1.2s linear infinite;
+    }
+
+    .spinner-ring::after {
+      inset: 14px;
+      border: 3px dashed rgba(255, 143, 188, 0.35);
+      animation: spinReverse 1.8s linear infinite;
+    }
+
+    .spinner-heart {
+      font-size: 2.8rem;
+      color: var(--accent);
+      animation: heartbeat 1.25s ease-in-out infinite;
+    }
+
+    .loading-message {
+      font-size: clamp(1.1rem, 2vw, 1.26rem);
+      font-weight: 700;
+      min-height: 34px;
+    }
+
+    .loading-dots {
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .loading-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+
+    .loading-dots span:nth-child(2) {
+      animation-delay: 120ms;
+    }
+
+    .loading-dots span:nth-child(3) {
+      animation-delay: 240ms;
+    }
+
+    .summary-card,
+    .love-letter {
+      width: 100%;
+      padding: clamp(20px, 3vw, 30px);
+      border-radius: var(--card-radius);
+      background: linear-gradient(180deg, var(--surface-strong), rgba(255, 255, 255, 0.26));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .final-panel {
+      display: grid;
+      gap: 22px;
+    }
+
+    .final-title {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      text-align: center;
+      color: var(--accent);
+    }
+
+    .name-pill {
+      width: fit-content;
+      margin: 16px auto 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 111, 168, 0.12);
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .summary-item {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 8px;
+      min-height: 108px;
+      align-content: start;
+    }
+
+    body.dark .summary-item {
+      background: rgba(63, 42, 53, 0.62);
+    }
+
+    .summary-item span {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .summary-item strong {
+      font-size: 1.08rem;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+
+    .letter-header {
+      margin: 0 0 12px;
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: 1.24rem;
+      color: var(--accent);
+    }
+
+    .love-letter {
+      font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      line-height: 1.9;
+      position: relative;
+    }
+
+    .letter-line {
+      margin: 0 0 6px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: letterRise 700ms ease forwards;
+      animation-play-state: paused;
+    }
+
+    .love-letter.reveal .letter-line {
+      animation-play-state: running;
+    }
+
+    .love-letter.reveal .letter-line:nth-of-type(1) { animation-delay: 80ms; }
+    .love-letter.reveal .letter-line:nth-of-type(2) { animation-delay: 220ms; }
+    .love-letter.reveal .letter-line:nth-of-type(3) { animation-delay: 360ms; }
+    .love-letter.reveal .letter-line:nth-of-type(4) { animation-delay: 500ms; }
+    .love-letter.reveal .letter-line:nth-of-type(5) { animation-delay: 640ms; }
+    .love-letter.reveal .letter-line:nth-of-type(6) { animation-delay: 780ms; }
+    .love-letter.reveal .letter-line:nth-of-type(7) { animation-delay: 920ms; }
+    .love-letter.reveal .letter-line:nth-of-type(8) { animation-delay: 1060ms; }
+    .love-letter.reveal .letter-line:nth-of-type(9) { animation-delay: 1200ms; }
+    .love-letter.reveal .letter-line:nth-of-type(10) { animation-delay: 1340ms; }
+
+    .love-declaration {
+      margin-top: 20px;
+      min-height: 120px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .love-glow {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 111, 168, 0.12);
+      color: var(--accent);
+      font-family: "SF Pro Display", "Segoe UI", sans-serif;
+      font-size: clamp(2rem, 6vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-shadow: 0 0 14px rgba(255, 111, 168, 0.3), 0 0 28px rgba(255, 111, 168, 0.18);
+      animation: heartbeat 1.3s ease-in-out infinite, glowPulse 2s ease-in-out infinite;
+    }
+
+    .love-declaration .orbit-heart,
+    .love-declaration .declaration-sparkle {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .orbit-heart {
+      color: var(--accent);
+      font-size: 1.4rem;
+      animation: orbitFloat 4s ease-in-out infinite;
+    }
+
+    .orbit-heart.one { top: 12px; left: 24%; }
+    .orbit-heart.two { right: 20%; top: 18px; animation-delay: -1s; }
+    .orbit-heart.three { left: 18%; bottom: 14px; animation-delay: -2s; }
+    .orbit-heart.four { right: 22%; bottom: 10px; animation-delay: -3s; }
+
+    .declaration-sparkle {
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+      border-radius: 50%;
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+
+    .sparkle-a { top: 20%; left: 15%; }
+    .sparkle-b { top: 18%; right: 14%; animation-delay: -0.4s; }
+    .sparkle-c { bottom: 24%; left: 22%; animation-delay: -0.8s; }
+    .sparkle-d { bottom: 16%; right: 18%; animation-delay: -1.2s; }
+
+    .floating-hearts,
+    .background-sparkles,
+    .pointer-sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -48px;
+      color: rgba(255, 111, 168, 0.65);
+      animation: floatUp linear forwards;
+      user-select: none;
+      text-shadow: 0 8px 18px rgba(255, 111, 168, 0.22);
+    }
+
+    .static-sparkle,
+    .pointer-sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0));
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+      opacity: 0.75;
+    }
+
+    .static-sparkle {
+      animation: twinkle 2.6s ease-in-out infinite;
+    }
+
+    .pointer-sparkle {
+      width: 14px;
+      height: 14px;
+      animation: pointerPop 900ms ease-out forwards;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 18px);
+      max-width: min(92vw, 520px);
+      padding: 14px 18px;
+      border-radius: 16px;
+      color: #fff8fb;
+      background: var(--toast);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      z-index: 40;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(47, 19, 31, 0.24);
+      font-weight: 700;
+    }
+
+    body.dark .toast {
+      color: #2b1520;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .ripple-wave {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(255, 255, 255, 0.55);
+      animation: rippleGrow 700ms ease-out forwards;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(20px, -16px, 0) scale(1.08); }
+    }
+
+    @keyframes ribbonWave {
+      0%, 100% { transform: translateX(-50%) rotate(-5deg) scaleX(1); }
+      50% { transform: translateX(-50%) rotate(-2deg) scaleX(1.06); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.08); }
+      40% { transform: scale(0.97); }
+      60% { transform: scale(1.12); }
+      80% { transform: scale(1); }
+    }
+
+    @keyframes cupidFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes flapLeft {
+      0%, 100% { transform: rotate(-18deg) translateY(0); }
+      50% { transform: rotate(-28deg) translateY(-3px); }
+    }
+
+    @keyframes flapRight {
+      0%, 100% { transform: rotate(18deg) scaleX(-1) translateY(0); }
+      50% { transform: rotate(28deg) scaleX(-1) translateY(-3px); }
+    }
+
+    @keyframes orbitArrow {
+      0% { transform: translate(-50%, -50%) rotate(-28deg); }
+      50% { transform: translate(-50%, -50%) rotate(16deg); }
+      100% { transform: translate(-50%, -50%) rotate(332deg); }
+    }
+
+    @keyframes buttonBounce {
+      0% { transform: translateZ(0) scale(1) rotate(0deg); }
+      50% { transform: translateZ(0) scale(1.08) rotate(-6deg); }
+      100% { transform: translateZ(0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes floatWave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: translateY(0) scale(0.92); opacity: 0.55; }
+      50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes letterRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(255, 111, 168, 0); }
+      50% { box-shadow: 0 0 36px rgba(255, 111, 168, 0.22); }
+    }
+
+    @keyframes orbitFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.08); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7); opacity: 0.3; }
+      50% { transform: scale(1.2); opacity: 0.95; }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.9) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift), -118vh, 0) scale(1.2) rotate(var(--spin));
+        opacity: 0;
+      }
+    }
+
+    @keyframes pointerPop {
+      0% {
+        transform: translate(-50%, -50%) scale(0.2);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    @keyframes rippleGrow {
+      to {
+        transform: translate(-50%, -50%) scale(14);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .app-shell {
+        padding: 14px;
+      }
+
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .topbar-actions .icon-button {
+        flex: 1 1 220px;
+      }
+
+      .screen-stack {
+        min-height: calc(100vh - 188px);
+      }
+
+      .choice-arena {
+        min-height: 210px;
+      }
+
+      .screen-actions {
+        justify-content: center;
+      }
+
+      .screen-actions .primary-button,
+      .screen-actions .secondary-button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .panel {
+        padding: 22px 18px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .times-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .choice-arena {
+        min-height: 220px;
+      }
+
+      .yes-anchor {
+        padding-top: 100px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
+  <div class="background-sparkles" id="background-sparkles" aria-hidden="true"></div>
+  <div class="pointer-sparkles" id="pointer-sparkles" aria-hidden="true"></div>
+
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-orb orb-three" aria-hidden="true"></div>
+  <div class="bg-ribbon" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar glass-card">
+      <div class="brand">
+        <span class="brand-kicker">A premium little surprise</span>
+        <span class="brand-title">For Kawtar Anjar ❤️</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="music-toggle" class="icon-button ripple" type="button" aria-pressed="false">
+          <span aria-hidden="true">🎵</span>
+          <span>Play Music</span>
+        </button>
+        <button id="theme-toggle" class="icon-button ripple" type="button" aria-pressed="false">
+          <span aria-hidden="true">🌙</span>
+          <span>Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="screen-stack" aria-live="polite">
+      <section class="screen active" data-screen="0" aria-labelledby="hero-title">
+        <div class="screen-inner hero-layout">
+          <div class="cupid" aria-hidden="true">
+            <div class="cupid-core">❤</div>
+            <span class="wing wing-left"></span>
+            <span class="wing wing-right"></span>
+            <span class="cupid-arrow"></span>
+          </div>
+
+          <div class="panel glass-card">
+            <p class="eyebrow">Hi Kawtar Anjar 👋🥹</p>
+            <p class="intro-text">I made something special just for you...</p>
+            <h1 id="hero-title" class="hero-title">Will you go on a date with me? ❤️</h1>
+            <p class="quote">"No pressure...<br>but my heart would be really happy if you said yes."</p>
+
+            <div class="choice-panel glass-card">
+              <div class="choice-arena" id="choice-arena">
+                <div class="yes-anchor">
+                  <button id="yes-button" class="primary-button ripple yes-button" type="button">💖 YES</button>
+                </div>
+                <button id="no-button" class="secondary-button ripple no-button" type="button">🙈 NO</button>
+              </div>
+              <p id="no-message" class="no-message" aria-live="assertive"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="1" aria-labelledby="celebrate-title">
+        <div class="screen-inner">
+          <div class="panel glass-card" style="text-align:center;">
+            <div class="mini-celebration" aria-hidden="true">
+              <span>💖</span>
+              <span>✨</span>
+              <span>💘</span>
+              <span>🌸</span>
+              <span>💕</span>
+            </div>
+            <h2 id="celebrate-title" class="section-title">YAAAAAY!! ❤️</h2>
+            <p class="celebrate-quote">"I knew your heart was kind."</p>
+            <div class="screen-actions" style="justify-content:center; margin-top:24px;">
+              <button id="continue-to-date" class="primary-button ripple" type="button">Continue →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="2" aria-labelledby="date-title">
+        <div class="screen-inner">
+          <div class="panel glass-card">
+            <h2 id="date-title" class="section-title">When are you free?</h2>
+            <p class="section-copy" style="text-align:center;">Pick a beautiful moment and I’ll be ready with my best smile.</p>
+
+            <div class="select-group">
+              <label class="date-card" for="date-input">
+                <span class="field-label">📅 Choose Our Date</span>
+                <input id="date-input" class="date-input" type="date" aria-describedby="date-helper">
+              </label>
+              <p id="date-helper" class="supporting-text" style="font-size:0.98rem;">Beautiful plan, beautiful timing, beautiful company.</p>
+            </div>
+
+            <fieldset class="select-group">
+              <legend class="group-label">Choose a time</legend>
+              <div class="cards-grid times-grid">
+                <div>
+                  <input type="radio" name="date-time" id="time-1" value="6:00 PM 🍝 Dinner">
+                  <label class="select-card ripple" for="time-1">
+                    <span class="card-icon">🍝</span>
+                    <span class="card-title">6:00 PM</span>
+                    <span class="card-copy">Dinner and warm conversation.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="date-time" id="time-2" value="7:30 PM 🌅 Sunset Walk">
+                  <label class="select-card ripple" for="time-2">
+                    <span class="card-icon">🌅</span>
+                    <span class="card-title">7:30 PM</span>
+                    <span class="card-copy">Sunset walk with soft golden light.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="date-time" id="time-3" value="8:00 PM 🍨 Ice Cream">
+                  <label class="select-card ripple" for="time-3">
+                    <span class="card-icon">🍨</span>
+                    <span class="card-title">8:00 PM</span>
+                    <span class="card-copy">Ice cream and sweet little moments.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="date-time" id="time-4" value="9:00 PM 🌙 Late Night Adventure">
+                  <label class="select-card ripple" for="time-4">
+                    <span class="card-icon">🌙</span>
+                    <span class="card-title">9:00 PM</span>
+                    <span class="card-copy">A cozy late-night adventure together.</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="screen-actions">
+              <button class="secondary-button ripple back-button" data-back="1" type="button">← Back</button>
+              <button id="date-next" class="primary-button ripple" type="button">Next Step</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="3" aria-labelledby="food-title">
+        <div class="screen-inner">
+          <div class="panel glass-card">
+            <h2 id="food-title" class="section-title">What should we eat?</h2>
+            <p class="section-copy" style="text-align:center;">Choose as many as you want. Good dates deserve delicious options.</p>
+
+            <fieldset class="select-group">
+              <legend class="group-label">Pick our food favorites</legend>
+              <div class="cards-grid">
+                <div>
+                  <input type="checkbox" name="food" id="food-pizza" value="🍕 Pizza">
+                  <label class="select-card ripple" for="food-pizza">
+                    <span class="card-icon">🍕</span>
+                    <span class="card-title">Pizza</span>
+                    <span class="card-copy">Cheesy slices and happy energy.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-burger" value="🍔 Burger">
+                  <label class="select-card ripple" for="food-burger">
+                    <span class="card-icon">🍔</span>
+                    <span class="card-title">Burger</span>
+                    <span class="card-copy">Classic comfort with extra fun.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-sushi" value="🍣 Sushi">
+                  <label class="select-card ripple" for="food-sushi">
+                    <span class="card-icon">🍣</span>
+                    <span class="card-title">Sushi</span>
+                    <span class="card-copy">Fresh, elegant, and a little fancy.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-pasta" value="🍝 Pasta">
+                  <label class="select-card ripple" for="food-pasta">
+                    <span class="card-icon">🍝</span>
+                    <span class="card-title">Pasta</span>
+                    <span class="card-copy">Warm plates and romance energy.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-tacos" value="🌮 Tacos">
+                  <label class="select-card ripple" for="food-tacos">
+                    <span class="card-icon">🌮</span>
+                    <span class="card-title">Tacos</span>
+                    <span class="card-copy">Bold flavor and playful bites.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-ramen" value="🍜 Ramen">
+                  <label class="select-card ripple" for="food-ramen">
+                    <span class="card-icon">🍜</span>
+                    <span class="card-title">Ramen</span>
+                    <span class="card-copy">Cozy bowls for a sweet evening.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-dessert" value="🍰 Dessert">
+                  <label class="select-card ripple" for="food-dessert">
+                    <span class="card-icon">🍰</span>
+                    <span class="card-title">Dessert</span>
+                    <span class="card-copy">A perfect finish with extra smiles.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="checkbox" name="food" id="food-coffee" value="☕ Coffee">
+                  <label class="select-card ripple" for="food-coffee">
+                    <span class="card-icon">☕</span>
+                    <span class="card-title">Coffee</span>
+                    <span class="card-copy">Deep talks and cozy little sips.</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="screen-actions">
+              <button class="secondary-button ripple back-button" data-back="2" type="button">← Back</button>
+              <button id="food-next" class="primary-button ripple" type="button">Next Step</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="4" aria-labelledby="place-title">
+        <div class="screen-inner">
+          <div class="panel glass-card">
+            <h2 id="place-title" class="section-title">Where should we go?</h2>
+            <p class="section-copy" style="text-align:center;">Pick the place where our little story begins.</p>
+
+            <fieldset class="select-group">
+              <legend class="group-label">Choose our destination</legend>
+              <div class="cards-grid">
+                <div>
+                  <input type="radio" name="place" id="place-beach" value="🌅 Beach">
+                  <label class="select-card ripple" for="place-beach">
+                    <span class="card-icon">🌅</span>
+                    <span class="card-title">Beach</span>
+                    <span class="card-copy">Waves, breeze, and dreamy horizons.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-garden" value="🌸 Garden">
+                  <label class="select-card ripple" for="place-garden">
+                    <span class="card-icon">🌸</span>
+                    <span class="card-title">Garden</span>
+                    <span class="card-copy">Soft petals and peaceful beauty.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-park" value="🎡 Amusement Park">
+                  <label class="select-card ripple" for="place-park">
+                    <span class="card-icon">🎡</span>
+                    <span class="card-title">Amusement Park</span>
+                    <span class="card-copy">Laughs, lights, and joyful chaos.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-restaurant" value="🍽 Fancy Restaurant">
+                  <label class="select-card ripple" for="place-restaurant">
+                    <span class="card-icon">🍽</span>
+                    <span class="card-title">Fancy Restaurant</span>
+                    <span class="card-copy">Elegant plates and soft candlelight.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-cinema" value="🎬 Cinema">
+                  <label class="select-card ripple" for="place-cinema">
+                    <span class="card-icon">🎬</span>
+                    <span class="card-title">Cinema</span>
+                    <span class="card-copy">A movie night with shared reactions.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-coffee" value="☕ Coffee Shop">
+                  <label class="select-card ripple" for="place-coffee">
+                    <span class="card-icon">☕</span>
+                    <span class="card-title">Coffee Shop</span>
+                    <span class="card-copy">Warm drinks and meaningful talk.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-picnic" value="🏞 Picnic">
+                  <label class="select-card ripple" for="place-picnic">
+                    <span class="card-icon">🏞</span>
+                    <span class="card-title">Picnic</span>
+                    <span class="card-copy">Open sky and relaxed little moments.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="place" id="place-rooftop" value="🌃 Rooftop">
+                  <label class="select-card ripple" for="place-rooftop">
+                    <span class="card-icon">🌃</span>
+                    <span class="card-title">Rooftop</span>
+                    <span class="card-copy">City lights and a magical view.</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="screen-actions">
+              <button class="secondary-button ripple back-button" data-back="3" type="button">← Back</button>
+              <button id="place-next" class="primary-button ripple" type="button">Next Step</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="5" aria-labelledby="vibe-title">
+        <div class="screen-inner">
+          <div class="panel glass-card">
+            <h2 id="vibe-title" class="section-title">Choose our vibe ❤️</h2>
+            <p class="section-copy" style="text-align:center;">Tell me the mood and I’ll match the magic.</p>
+
+            <fieldset class="select-group">
+              <legend class="group-label">Pick our mood</legend>
+              <div class="cards-grid">
+                <div>
+                  <input type="radio" name="vibe" id="vibe-romantic" value="🌹 Romantic">
+                  <label class="select-card ripple" for="vibe-romantic">
+                    <span class="card-icon">🌹</span>
+                    <span class="card-title">Romantic</span>
+                    <span class="card-copy">Soft eyes, sweet words, warm hearts.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="vibe" id="vibe-funny" value="😂 Funny">
+                  <label class="select-card ripple" for="vibe-funny">
+                    <span class="card-icon">😂</span>
+                    <span class="card-title">Funny</span>
+                    <span class="card-copy">Playful jokes and lots of laughter.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="vibe" id="vibe-gaming" value="🎮 Gaming">
+                  <label class="select-card ripple" for="vibe-gaming">
+                    <span class="card-icon">🎮</span>
+                    <span class="card-title">Gaming</span>
+                    <span class="card-copy">A little challenge and shared wins.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="vibe" id="vibe-movie" value="🎬 Movie Night">
+                  <label class="select-card ripple" for="vibe-movie">
+                    <span class="card-icon">🎬</span>
+                    <span class="card-title">Movie Night</span>
+                    <span class="card-copy">Snacks, comfort, and favorite scenes.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="vibe" id="vibe-music" value="🎵 Music">
+                  <label class="select-card ripple" for="vibe-music">
+                    <span class="card-icon">🎵</span>
+                    <span class="card-title">Music</span>
+                    <span class="card-copy">Melodies, rhythm, and lovely feelings.</span>
+                  </label>
+                </div>
+                <div>
+                  <input type="radio" name="vibe" id="vibe-surprise" value="✨ Surprise Me">
+                  <label class="select-card ripple" for="vibe-surprise">
+                    <span class="card-icon">✨</span>
+                    <span class="card-title">Surprise Me</span>
+                    <span class="card-copy">A spark of mystery and delight.</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="screen-actions">
+              <button class="secondary-button ripple back-button" data-back="4" type="button">← Back</button>
+              <button id="vibe-next" class="primary-button ripple" type="button">Plan Our Date</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="6" aria-labelledby="loading-title">
+        <div class="screen-inner">
+          <div class="loading-panel glass-card panel">
+            <div class="spinner-wrap" aria-hidden="true">
+              <div class="spinner-ring"></div>
+              <div class="spinner-heart">💖</div>
+            </div>
+            <h2 id="loading-title" class="section-title">One magical moment...</h2>
+            <p id="loading-message" class="loading-message">Planning something beautiful...</p>
+            <div class="mini-celebration" aria-hidden="true">
+              <span>💘</span>
+              <span>✨</span>
+              <span>💗</span>
+              <span>🌸</span>
+            </div>
+            <div class="loading-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="7" aria-labelledby="final-title">
+        <div class="screen-inner">
+          <div class="panel glass-card final-panel">
+            <div class="summary-card">
+              <h2 id="final-title" class="final-title">❤️ IT'S A DATE ❤️</h2>
+              <div class="name-pill">Kawtar Anjar</div>
+              <div class="summary-grid">
+                <div class="summary-item">
+                  <span>Date</span>
+                  <strong id="summary-date">A beautiful day</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Time</span>
+                  <strong id="summary-time">A lovely hour</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Food</span>
+                  <strong id="summary-food">All the delicious choices</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Place</span>
+                  <strong id="summary-place">Somewhere magical</strong>
+                </div>
+                <div class="summary-item">
+                  <span>Mood</span>
+                  <strong id="summary-vibe">Full of smiles</strong>
+                </div>
+              </div>
+            </div>
+
+            <article id="love-letter" class="love-letter">
+              <h3 class="letter-header">Kawtar,</h3>
+              <p class="letter-line">Sometimes a single person can make ordinary days feel extraordinary.</p>
+              <p class="letter-line">Your smile is beautiful.</p>
+              <p class="letter-line">Your kindness is beautiful.</p>
+              <p class="letter-line">Being around you makes life brighter.</p>
+              <p class="letter-line">Thank you for saying YES.</p>
+              <p class="letter-line">I promise to make our date full of smiles, laughter, and unforgettable memories.</p>
+              <p class="letter-line">No matter where we go...</p>
+              <p class="letter-line">I'll just be happy because I'm with you.</p>
+              <p class="letter-line">❤️</p>
+
+              <div class="love-declaration" aria-label="I LOVE YOU">
+                <span class="love-glow">I LOVE YOU</span>
+                <span class="orbit-heart one">❤</span>
+                <span class="orbit-heart two">❤</span>
+                <span class="orbit-heart three">❤</span>
+                <span class="orbit-heart four">❤</span>
+                <span class="declaration-sparkle sparkle-a"></span>
+                <span class="declaration-sparkle sparkle-b"></span>
+                <span class="declaration-sparkle sparkle-c"></span>
+                <span class="declaration-sparkle sparkle-d"></span>
+              </div>
+            </article>
+
+            <div class="screen-actions" style="justify-content:center;">
+              <button id="replay-button" class="secondary-button ripple" type="button">Replay Magic</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // App state and shared references
+    const screens = [...document.querySelectorAll(".screen")];
+    const toast = document.getElementById("toast");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const noButton = document.getElementById("no-button");
+    const yesButton = document.getElementById("yes-button");
+    const noMessage = document.getElementById("no-message");
+    const choiceArena = document.getElementById("choice-arena");
+    const musicToggle = document.getElementById("music-toggle");
+    const themeToggle = document.getElementById("theme-toggle");
+    const floatingHearts = document.getElementById("floating-hearts");
+    const sparkleLayer = document.getElementById("background-sparkles");
+    const pointerSparkles = document.getElementById("pointer-sparkles");
+    const loadingMessage = document.getElementById("loading-message");
+    const loveLetter = document.getElementById("love-letter");
+    const dateInput = document.getElementById("date-input");
+
+    const summaryDate = document.getElementById("summary-date");
+    const summaryTime = document.getElementById("summary-time");
+    const summaryFood = document.getElementById("summary-food");
+    const summaryPlace = document.getElementById("summary-place");
+    const summaryVibe = document.getElementById("summary-vibe");
+
+    const appState = {
+      currentScreen: 0,
+      accepted: false,
+      noClicks: 0,
+      noMoves: 0,
+      loadingStarted: false,
+      finalActivated: false,
+      theme: "light",
+      musicPlaying: false,
+      date: "",
+      time: "",
+      foods: [],
+      place: "",
+      vibe: ""
+    };
+
+    const noResponses = [
+      "No 😭",
+      "Are you sure? 🥹",
+      "Please think again ❤️",
+      "I even practiced my speech...",
+      "Still no?? 😭"
+    ];
+
+    const loadingMessages = [
+      "Planning something beautiful...",
+      "Preparing happiness...",
+      "Almost done..."
+    ];
+
+    let toastTimer = null;
+    let noMotionTimer = null;
+    let heartTimer = null;
+    let loadingInterval = null;
+    let loadingTimeout = null;
+    let musicContext = null;
+    let musicInterval = null;
+    let musicStep = 0;
+    let sparkleThrottle = 0;
+
+    // Theme handling
+    const storedTheme = localStorage.getItem("romance-theme");
+    if (storedTheme) {
+      appState.theme = storedTheme;
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      appState.theme = "dark";
+    }
+
+    applyTheme(appState.theme);
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      if (themeMeta) {
+        themeMeta.setAttribute("content", isDark ? "#1f1722" : "#FFF8F3");
+      }
+      themeToggle.innerHTML = isDark
+        ? '<span aria-hidden="true">☀️</span><span>Light Mode</span>'
+        : '<span aria-hidden="true">🌙</span><span>Dark Mode</span>';
+    }
+
+    themeToggle.addEventListener("click", () => {
+      appState.theme = document.body.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem("romance-theme", appState.theme);
+      applyTheme(appState.theme);
+    });
+
+    // Screen transitions
+    function showScreen(index) {
+      appState.currentScreen = index;
+      screens.forEach((screen, screenIndex) => {
+        screen.classList.toggle("active", screenIndex === index);
+      });
+
+      if (index === 0 && !appState.accepted) {
+        startNoMotion();
+        requestAnimationFrame(positionNoButton);
+      } else {
+        stopNoMotion();
+      }
+
+      if (index === 6) {
+        startLoadingSequence();
+      }
+
+      if (index === 7) {
+        activateFinalScreen();
+      }
+
+      const activeScreen = document.querySelector(".screen.active");
+      if (activeScreen && typeof activeScreen.scrollTo === "function") {
+        activeScreen.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    document.querySelectorAll(".back-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const previous = Number(button.getAttribute("data-back"));
+        showScreen(previous);
+      });
+    });
+
+    document.getElementById("continue-to-date").addEventListener("click", () => showScreen(2));
+
+    // Funny runaway NO button
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function positionNoButton() {
+      if (appState.currentScreen !== 0 || appState.accepted) {
+        return;
+      }
+
+      const arenaRect = choiceArena.getBoundingClientRect();
+      const buttonRect = noButton.getBoundingClientRect();
+      const width = Math.max(arenaRect.width - buttonRect.width - 16, 20);
+      const height = Math.max(arenaRect.height - buttonRect.height - 84, 20);
+      const x = randomBetween(0, width);
+      const y = randomBetween(8, height);
+      const rotation = randomBetween(-22, 22).toFixed(1);
+      const scale = Math.max(0.56, 1 - appState.noMoves * 0.05);
+
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+      noButton.style.transform = "translateZ(0) scale(" + scale.toFixed(2) + ") rotate(" + rotation + "deg)";
+      noButton.classList.remove("is-bouncing");
+      void noButton.offsetWidth;
+      noButton.classList.add("is-bouncing");
+
+      appState.noMoves += 1;
+    }
+
+    function startNoMotion() {
+      stopNoMotion();
+      noMotionTimer = setInterval(positionNoButton, 1200);
+    }
+
+    function stopNoMotion() {
+      if (noMotionTimer) {
+        clearInterval(noMotionTimer);
+        noMotionTimer = null;
+      }
+    }
+
+    ["pointerenter", "touchstart", "focus"].forEach((eventName) => {
+      noButton.addEventListener(eventName, () => {
+        positionNoButton();
+      }, { passive: true });
+    });
+
+    noButton.addEventListener("click", () => {
+      const response = noResponses[appState.noClicks] || "The universe already voted YES 💖";
+      noMessage.textContent = response;
+      appState.noClicks += 1;
+      positionNoButton();
+
+      if (appState.noClicks >= noResponses.length) {
+        noButton.disabled = true;
+        noButton.style.opacity = "0.78";
+        setTimeout(() => {
+          noMessage.textContent = "Too cute. I'm counting that as YES 💞";
+          acceptProposal();
+        }, 900);
+      }
+    });
+
+    yesButton.addEventListener("click", acceptProposal);
+
+    function acceptProposal() {
+      if (appState.accepted) {
+        showScreen(1);
+        return;
+      }
+
+      appState.accepted = true;
+      noMessage.textContent = "Best answer ever 💖";
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.35, 170);
+      burstConfetti(window.innerWidth * 0.2, window.innerHeight * 0.28, 60);
+      burstConfetti(window.innerWidth * 0.8, window.innerHeight * 0.28, 60);
+      intensifyHearts();
+      setTimeout(() => showScreen(1), 380);
+    }
+
+    window.addEventListener("resize", () => {
+      if (appState.currentScreen === 0 && !appState.accepted) {
+        requestAnimationFrame(positionNoButton);
+      }
+    });
+
+    requestAnimationFrame(positionNoButton);
+    startNoMotion();
+
+    // Step validation and progression
+    function getSelectedRadio(name) {
+      return document.querySelector('input[name="' + name + '"]:checked');
+    }
+
+    function getCheckedValues(name) {
+      return [...document.querySelectorAll('input[name="' + name + '"]:checked')].map((input) => input.value);
+    }
+
+    document.getElementById("date-next").addEventListener("click", () => {
+      const selectedTime = getSelectedRadio("date-time");
+
+      if (!dateInput.value || !selectedTime) {
+        showToast("Choose a date and time first ❤️");
+        return;
+      }
+
+      appState.date = dateInput.value;
+      appState.time = selectedTime.value;
+      showScreen(3);
+    });
+
+    document.getElementById("food-next").addEventListener("click", () => {
+      const foods = getCheckedValues("food");
+      if (!foods.length) {
+        showToast("Pick at least one food so I can arrive hungry 😋");
+        return;
+      }
+
+      appState.foods = foods;
+      showScreen(4);
+    });
+
+    document.getElementById("place-next").addEventListener("click", () => {
+      const place = getSelectedRadio("place");
+      if (!place) {
+        showToast("Choose a place for our little adventure 🌸");
+        return;
+      }
+
+      appState.place = place.value;
+      showScreen(5);
+    });
+
+    document.getElementById("vibe-next").addEventListener("click", () => {
+      const vibe = getSelectedRadio("vibe");
+      if (!vibe) {
+        showToast("Choose the vibe so I can match your energy ✨");
+        return;
+      }
+
+      appState.vibe = vibe.value;
+      showScreen(6);
+    });
+
+    document.getElementById("replay-button").addEventListener("click", () => {
+      appState.loadingStarted = false;
+      appState.finalActivated = false;
+      loveLetter.classList.remove("reveal");
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.45, 120);
+      showScreen(1);
+    });
+
+    // Loading sequence and summary
+    function startLoadingSequence() {
+      if (appState.loadingStarted) {
+        return;
+      }
+
+      appState.loadingStarted = true;
+      appState.finalActivated = false;
+      loadingMessage.textContent = loadingMessages[0];
+      let messageIndex = 0;
+
+      if (loadingInterval) {
+        clearInterval(loadingInterval);
+      }
+      if (loadingTimeout) {
+        clearTimeout(loadingTimeout);
+      }
+
+      loadingInterval = setInterval(() => {
+        messageIndex = (messageIndex + 1) % loadingMessages.length;
+        loadingMessage.textContent = loadingMessages[messageIndex];
+      }, 1100);
+
+      loadingTimeout = setTimeout(() => {
+        clearInterval(loadingInterval);
+        loadingInterval = null;
+        appState.loadingStarted = false;
+        showScreen(7);
+      }, 3600);
+    }
+
+    function formatDate(value) {
+      if (!value) {
+        return "A beautiful day";
+      }
+
+      const parsed = new Date(value + "T12:00:00");
+      if (Number.isNaN(parsed.getTime())) {
+        return value;
+      }
+
+      return new Intl.DateTimeFormat(undefined, {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      }).format(parsed);
+    }
+
+    function activateFinalScreen() {
+      if (appState.finalActivated) {
+        return;
+      }
+
+      appState.finalActivated = true;
+      summaryDate.textContent = formatDate(appState.date);
+      summaryTime.textContent = appState.time || "A lovely hour";
+      summaryFood.textContent = appState.foods.length ? appState.foods.join(", ") : "All the delicious choices";
+      summaryPlace.textContent = appState.place || "Somewhere magical";
+      summaryVibe.textContent = appState.vibe || "Full of smiles";
+
+      loveLetter.classList.remove("reveal");
+      void loveLetter.offsetWidth;
+      loveLetter.classList.add("reveal");
+
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.32, 220);
+      setTimeout(() => burstConfetti(window.innerWidth * 0.18, window.innerHeight * 0.24, 80), 240);
+      setTimeout(() => burstConfetti(window.innerWidth * 0.82, window.innerHeight * 0.24, 80), 420);
+      intensifyHearts();
+    }
+
+    // Toast helper
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+      }
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    // Ripple interactions
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest(".ripple");
+      if (!target) {
+        return;
+      }
+
+      const rect = target.getBoundingClientRect();
+      const x = (event.clientX || rect.left + rect.width / 2) - rect.left;
+      const y = (event.clientY || rect.top + rect.height / 2) - rect.top;
+      const ripple = document.createElement("span");
+
+      ripple.className = "ripple-wave";
+      ripple.style.left = x + "px";
+      ripple.style.top = y + "px";
+      target.appendChild(ripple);
+
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+
+    // Floating hearts and sparkles
+    function createStaticSparkles() {
+      for (let index = 0; index < 22; index += 1) {
+        const sparkle = document.createElement("span");
+        const size = randomBetween(5, 11);
+        sparkle.className = "static-sparkle";
+        sparkle.style.width = size + "px";
+        sparkle.style.height = size + "px";
+        sparkle.style.left = randomBetween(0, 100) + "vw";
+        sparkle.style.top = randomBetween(0, 100) + "vh";
+        sparkle.style.animationDelay = randomBetween(0, 2.6).toFixed(2) + "s";
+        sparkleLayer.appendChild(sparkle);
+      }
+    }
+
+    function spawnHeart(boost = false) {
+      const heart = document.createElement("span");
+      const useSparkle = Math.random() > 0.72;
+      const size = boost ? randomBetween(18, 34) : randomBetween(14, 26);
+      heart.className = "floating-heart";
+      heart.textContent = useSparkle ? "✨" : "❤";
+      heart.style.left = randomBetween(2, 96) + "vw";
+      heart.style.fontSize = size + "px";
+      heart.style.opacity = (boost ? randomBetween(0.46, 0.92) : randomBetween(0.3, 0.76)).toFixed(2);
+      heart.style.animationDuration = (boost ? randomBetween(4.2, 7.4) : randomBetween(6.6, 11.8)).toFixed(2) + "s";
+      heart.style.setProperty("--drift", randomBetween(-70, 70).toFixed(1) + "px");
+      heart.style.setProperty("--spin", randomBetween(-22, 22).toFixed(1) + "deg");
+      floatingHearts.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 12000);
+    }
+
+    function intensifyHearts() {
+      for (let index = 0; index < 16; index += 1) {
+        setTimeout(() => spawnHeart(true), index * 120);
+      }
+    }
+
+    function startHeartLoop() {
+      if (heartTimer) {
+        clearInterval(heartTimer);
+      }
+
+      heartTimer = setInterval(() => {
+        spawnHeart(appState.currentScreen >= 6 || appState.accepted);
+      }, 720);
+    }
+
+    function addPointerSparkle(x, y) {
+      const sparkle = document.createElement("span");
+      const size = randomBetween(10, 18);
+      sparkle.className = "pointer-sparkle";
+      sparkle.style.width = size + "px";
+      sparkle.style.height = size + "px";
+      sparkle.style.left = x + "px";
+      sparkle.style.top = y + "px";
+      pointerSparkles.appendChild(sparkle);
+      sparkle.addEventListener("animationend", () => sparkle.remove());
+    }
+
+    function handleSparkles(x, y) {
+      const now = Date.now();
+      if (now - sparkleThrottle < 45) {
+        return;
+      }
+      sparkleThrottle = now;
+      addPointerSparkle(x, y);
+    }
+
+    window.addEventListener("pointermove", (event) => {
+      handleSparkles(event.clientX, event.clientY);
+    });
+
+    window.addEventListener("touchmove", (event) => {
+      if (!event.touches.length) {
+        return;
+      }
+      handleSparkles(event.touches[0].clientX, event.touches[0].clientY);
+    }, { passive: true });
+
+    createStaticSparkles();
+    startHeartLoop();
+    for (let index = 0; index < 10; index += 1) {
+      setTimeout(() => spawnHeart(false), index * 220);
+    }
+
+    // Confetti canvas
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const confettiContext = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+
+    function resizeConfettiCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      confettiCanvas.width = window.innerWidth * ratio;
+      confettiCanvas.height = window.innerHeight * ratio;
+      confettiCanvas.style.width = window.innerWidth + "px";
+      confettiCanvas.style.height = window.innerHeight + "px";
+      confettiContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    const confettiColors = ["#ff5c9f", "#ff8fbc", "#ffd166", "#ffffff", "#ffc2d7", "#ff6b6b"];
+
+    function heartPath(ctx, size) {
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.25);
+      ctx.bezierCurveTo(0, -size * 0.1, -size * 0.5, -size * 0.2, -size * 0.5, size * 0.18);
+      ctx.bezierCurveTo(-size * 0.5, size * 0.52, -size * 0.16, size * 0.72, 0, size * 0.92);
+      ctx.bezierCurveTo(size * 0.16, size * 0.72, size * 0.5, size * 0.52, size * 0.5, size * 0.18);
+      ctx.bezierCurveTo(size * 0.5, -size * 0.2, 0, -size * 0.1, 0, size * 0.25);
+      ctx.closePath();
+    }
+
+    function burstConfetti(x, y, amount) {
+      for (let index = 0; index < amount; index += 1) {
+        confettiParticles.push({
+          x,
+          y,
+          size: randomBetween(4, 10),
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          velocityX: randomBetween(-6.5, 6.5),
+          velocityY: randomBetween(-11, -3),
+          gravity: randomBetween(0.11, 0.2),
+          tilt: randomBetween(0, Math.PI * 2),
+          tiltSpeed: randomBetween(0.04, 0.12),
+          life: randomBetween(70, 120),
+          shape: Math.random() > 0.78 ? "heart" : "rect"
+        });
+      }
+    }
+
+    function renderConfetti() {
+      confettiContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      confettiParticles = confettiParticles.filter((particle) => particle.life > 0 && particle.y < window.innerHeight + 40);
+
+      confettiParticles.forEach((particle) => {
+        particle.x += particle.velocityX;
+        particle.y += particle.velocityY;
+        particle.velocityY += particle.gravity;
+        particle.tilt += particle.tiltSpeed;
+        particle.life -= 1;
+
+        confettiContext.save();
+        confettiContext.translate(particle.x, particle.y);
+        confettiContext.rotate(particle.tilt);
+        confettiContext.globalAlpha = Math.max(0, particle.life / 120);
+        confettiContext.fillStyle = particle.color;
+
+        if (particle.shape === "heart") {
+          heartPath(confettiContext, particle.size);
+          confettiContext.fill();
+        } else {
+          confettiContext.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 0.7);
+        }
+
+        confettiContext.restore();
+      });
+
+      requestAnimationFrame(renderConfetti);
+    }
+
+    resizeConfettiCanvas();
+    renderConfetti();
+    window.addEventListener("resize", resizeConfettiCanvas);
+
+    // Simple romantic music using Web Audio API
+    const melody = [
+      [523.25, 659.25, 783.99],
+      [587.33, 698.46, 880.0],
+      [659.25, 783.99, 987.77],
+      [587.33, 698.46, 880.0]
+    ];
+
+    function ensureMusicContext() {
+      if (musicContext) {
+        return;
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        showToast("Your browser doesn't support Web Audio, but the love is still there ❤️");
+        return;
+      }
+
+      musicContext = new AudioCtx();
+    }
+
+    function playTone(frequency, startTime, duration, type, gainValue) {
+      const oscillator = musicContext.createOscillator();
+      const gain = musicContext.createGain();
+
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(gainValue, startTime + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      oscillator.connect(gain);
+      gain.connect(musicContext.destination);
+
+      oscillator.start(startTime);
+      oscillator.stop(startTime + duration + 0.08);
+    }
+
+    function playMusicBeat() {
+      if (!musicContext) {
+        return;
+      }
+
+      const now = musicContext.currentTime;
+      const chord = melody[musicStep % melody.length];
+
+      playTone(chord[0], now, 0.7, "triangle", 0.028);
+      playTone(chord[1], now + 0.18, 0.55, "sine", 0.018);
+      playTone(chord[2], now + 0.36, 0.5, "sine", 0.016);
+      playTone(chord[1] / 2, now, 0.82, "sine", 0.012);
+
+      musicStep += 1;
+    }
+
+    async function toggleMusic() {
+      ensureMusicContext();
+      if (!musicContext) {
+        return;
+      }
+
+      if (musicContext.state === "suspended") {
+        await musicContext.resume();
+      }
+
+      appState.musicPlaying = !appState.musicPlaying;
+      musicToggle.setAttribute("aria-pressed", String(appState.musicPlaying));
+
+      if (appState.musicPlaying) {
+        playMusicBeat();
+        musicInterval = setInterval(playMusicBeat, 920);
+        musicToggle.innerHTML = '<span aria-hidden="true">⏸</span><span>Pause Music</span>';
+      } else {
+        clearInterval(musicInterval);
+        musicInterval = null;
+        musicToggle.innerHTML = '<span aria-hidden="true">🎵</span><span>Play Music</span>';
+      }
+    }
+
+    musicToggle.addEventListener("click", toggleMusic);
+
+    // Minimum date should start today
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    dateInput.min = today.toISOString().split("T")[0];
+  </script>
+</body>
+</html>
